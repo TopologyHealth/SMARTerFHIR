@@ -22,6 +22,23 @@ Install from the command line: `npm install @topologyhealth/smarterfhir`
 
 Install via package.json: `"@topologyhealth/smarterfhir": ">=0.4.1"`
 
+## Supported EMR / EHR Systems
+
+SMARTerFHIR ships with client abstractions for several major EMR platforms. Each concrete client unifies SMART on FHIR launch, token exchange, and resource operations behind the shared `BaseClient` interface and is resolved for you by the `ClientFactory`.
+
+Supported clients:
+
+- **Athenahealth** (`AthenaClient`, `AthenaPracticeClient`) – Practice-aware Athena workflows.
+- **Cerner** (`CernerClient`)
+- **eClinicalWorks (ECW)** (`ECWClient`)
+- **Epic** (`EpicClient`)
+- **Meditech** (`MeditechClient`)
+- **SMART Health IT Sandbox** (`SmartHealthClient`) – Public sandbox for development/testing.
+
+Client selection is automatic: initialize a `FhirClient` with the target server configuration and call the `ClientFactory` to obtain the appropriate implementation based on metadata/capabilities.
+
+Need another EMR? Extend `BaseClient` and contribute a PR—community additions are welcome.
+
 ## Documentation
 
 For detailed documentation on the SMARTerFHIR library, including classes, methods, and usage examples, please refer to the official documentation at [https://topology.health/docs](https://topology.health/docs).
